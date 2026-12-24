@@ -12,7 +12,6 @@ import com.example.myfirebase.modeldata.toDataSiswa
 import com.example.myfirebase.modeldata.toUiStateSiswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import com.example.myfirebase.view.route.DestinasiDetail
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class EditViewModel(
@@ -33,36 +32,25 @@ class EditViewModel(
         }
     }
 
-    /* Fungsi untuk memvalidasi input */
-    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        uiStateSiswa =
+            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput
+                (detailSiswa))
+    }
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa ): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
-
-    fun updateUiState(detailSiswa: DetailSiswa) {
-        uiStateSiswa =
-            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
-    }
-
-    /* Fungsi untuk menyimpan perubahan data. Mengembalikan true kalau berhasil */
-    private var sedangMenyimpan = false
-
-    suspend fun editSatuSiswa(): Boolean {
-        // Cegah penyimpanan dobel kalau tombol ditekan berkali-kali
-        if (sedangMenyimpan || idSiswa == null || !validasiInput()) return false
-        sedangMenyimpan = true
-        uiStateSiswa = uiStateSiswa.copy(isEntryValid = false)
-        return try {
-            repositorySiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
-            true
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            uiStateSiswa = uiStateSiswa.copy(isEntryValid = true)
-            false
-        } finally {
-            sedangMenyimpan = false
+    suspend fun editSatuSiswa(){
+        if (validasiInput(uiStateSiswa.detailSiswa)){
+            try {
+                repositorySiswa.editSatuSiswa(idSiswa,uiStateSiswa.detailSiswa.toDataSiswa
+                    ())
+                println("Update Sukses: $idSiswa")
+            } catch (e: Exception) {
+                println("Update Error: ${e.message}")
+            }
         }
     }
 }
