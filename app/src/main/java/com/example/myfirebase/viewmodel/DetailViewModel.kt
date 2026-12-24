@@ -9,7 +9,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.myfirebase.modeldata.Siswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import com.example.myfirebase.view.route.DestinasiDetail
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.io.IOException
 
@@ -47,21 +46,12 @@ RepositorySiswa):ViewModel() {
         }
     }
 
-    /* Fungsi untuk menghapus data siswa. Mengembalikan true kalau berhasil */
-    private var sedangMenghapus = false
-
-    suspend fun hapusSatuSiswa(): Boolean {
-        if (sedangMenghapus || idSiswa == null) return false
-        sedangMenghapus = true
-        return try {
+    suspend fun hapusSatuSiswa() {
+        try {
             repositorySiswa.hapusSatuSiswa(idSiswa)
-            true
-        } catch (e: CancellationException) {
-            throw e
+            println("Sukses Hapus Data: $idSiswa")
         } catch (e: Exception) {
-            false
-        } finally {
-            sedangMenghapus = false
+            println("Gagal Hapus Data: ${e.message}")
         }
     }
 }
