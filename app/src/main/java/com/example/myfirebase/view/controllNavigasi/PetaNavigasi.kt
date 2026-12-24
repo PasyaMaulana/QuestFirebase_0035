@@ -18,7 +18,8 @@ import com.example.myfirebase.view.route.DestinasiEntry
 import com.example.myfirebase.view.route.DestinasiHome
 
 @Composable
-fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier: Modifier) {
+fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier:
+Modifier){
     HostNavigasi(navController = navController)
 }
 
