@@ -27,15 +27,9 @@ class EditViewModel(
         savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
             ?: error("idSiswa tidak ditemukan di SavedStateHandle")
     init {
-        if (idSiswa != null) viewModelScope.launch {
-            val siswa = try {
-                repositorySiswa.getSatuSiswa(idSiswa)
-            } catch (e: Exception) {
-                null
-            }
-            if (siswa != null) {
-                uiStateSiswa = siswa.toUiStateSiswa(true)
-            }
+        viewModelScope.launch {
+            uiStateSiswa = repositorySiswa.getSatuSiswa(idSiswa)!!
+                .toUiStateSiswa(true)
         }
     }
 
