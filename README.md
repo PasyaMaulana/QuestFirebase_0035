@@ -17,7 +17,7 @@
 
 ## Halaman Detail Siswa
 <p align="center">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/935a9c31-623c-4597-9507-24b864de11ea" />
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/9cf0fd7b-c892-4c47-9c9d-e314bbce3ada" />
 </p>
 
 ## Halaman Form Edit Siswa
@@ -27,7 +27,7 @@
 
 ## Hapus Data
 <p align="center">
-  <img width="300" alt="image" src="https://github.com/user-attachments/assets/da9d75ff-9143-4d75-85cc-44ce10fe5ba4" />
+  <img width="300" alt="image" src="https://github.com/user-attachments/assets/eb0ee499-2656-4f32-9e30-c0081e954060" />
 </p>
 
 ## Halaman Home (1 Data Terhapus)
