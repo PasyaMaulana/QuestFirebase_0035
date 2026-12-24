@@ -59,7 +59,6 @@ fun DetailSiswaScreen(
     val pesanGagal = stringResource(R.string.gagal_hapus)
     val status = viewModel.statusUIDetail
     Scaffold(
-        modifier = modifier,
         topBar = {
             SiswaTopAppBar(
                 title = stringResource(DestinasiDetail.titleRes),
@@ -83,7 +82,7 @@ fun DetailSiswaScreen(
                     contentDescription = stringResource(R.string.update),
                 )
             }
-        }
+        }, modifier = modifier
     ) { innerPadding ->
         val bodyModifier = Modifier
             .padding(innerPadding)
