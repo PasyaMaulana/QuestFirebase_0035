@@ -8,10 +8,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import android.widget.Toast
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import com.example.myfirebase.R
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myfirebase.view.route.DestinasiEdit
@@ -27,9 +24,6 @@ fun EditSiswaScreen(
     modifier: Modifier = Modifier,
     viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
-    val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
-    val pesanGagal = stringResource(R.string.gagal_simpan)
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -40,7 +34,7 @@ fun EditSiswaScreen(
         },
         modifier = modifier
     ) { innerPadding ->
-        // Memakai ulang EntrySiswaBody (form + tombol) dari HalamanEntry
+        val coroutineScope = rememberCoroutineScope()
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
             onSiswaValueChange = viewModel::updateUiState,
