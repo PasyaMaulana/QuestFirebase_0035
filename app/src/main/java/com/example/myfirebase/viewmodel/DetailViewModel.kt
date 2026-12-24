@@ -11,6 +11,8 @@ import com.example.myfirebase.repositori.RepositorySiswa
 import com.example.myfirebase.view.route.DestinasiDetail
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.io.IOException
+
 
 sealed interface StatusUIDetail {
     data class Success(val satusiswa: Siswa?) : StatusUIDetail
@@ -30,15 +32,16 @@ RepositorySiswa):ViewModel() {
         getSatuSiswa()
     }
 
-    fun getSatuSiswa() {
+    fun getSatuSiswa(){
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                val siswa = idSiswa?.let { repositorySiswa.getSatuSiswa(it) }
-                if (siswa != null) StatusUIDetail.Success(siswa) else StatusUIDetail.Error
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
+                StatusUIDetail.Success(satusiswa = repositorySiswa.getSatuSiswa(idSiswa) )
+            }
+            catch (e: IOException){
+                StatusUIDetail.Error
+            }
+            catch (e: Exception){
                 StatusUIDetail.Error
             }
         }
