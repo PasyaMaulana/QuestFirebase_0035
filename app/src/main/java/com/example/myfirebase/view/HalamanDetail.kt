@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailSiswaScreen(
-    navigateToEditItem: (Long) -> Unit,
+    navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
     onDeleted: () -> Unit,
     modifier: Modifier = Modifier,
@@ -68,17 +68,20 @@ fun DetailSiswaScreen(
             )
         },
         floatingActionButton = {
-            if (status is StatusUIDetail.Success) {
-                FloatingActionButton(
-                    onClick = { navigateToEditItem(status.satusiswa.id) },
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = stringResource(R.string.edit_siswa)
-                    )
-                }
+            val uiState = viewModel.statusUIDetail
+            FloatingActionButton(
+                onClick = {
+                    when(uiState){ is StatusUIDetail.Success->
+                        navigateToEditItem(uiState.satusiswa!!.id.toInt()) else->{}}
+                },
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
+
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = stringResource(R.string.update),
+                )
             }
         }
     ) { innerPadding ->
