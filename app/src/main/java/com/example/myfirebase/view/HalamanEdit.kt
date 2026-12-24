@@ -46,11 +46,8 @@ fun EditSiswaScreen(
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
-                    if (viewModel.editSatuSiswa()) {
-                        navigateBack()
-                    } else {
-                        Toast.makeText(context, pesanGagal, Toast.LENGTH_SHORT).show()
-                    }
+                    viewModel.editSatuSiswa()
+                    navigateBack()
                 }
             },
             modifier = Modifier
