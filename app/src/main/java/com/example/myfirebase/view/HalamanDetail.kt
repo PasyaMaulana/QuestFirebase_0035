@@ -1,5 +1,6 @@
 package com.example.myfirebase.view
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -196,12 +197,9 @@ fun DetailDataSiswa(
 
     }
 }
-
 @Composable
 private fun BarisDetailData(
-    labelResID: Int,
-    itemDetail: String,
-    modifier: Modifier = Modifier
+    @StringRes labelResID: Int, itemDetail: String, modifier: Modifier = Modifier
 ) {
     Row(modifier = modifier) {
         Text(
