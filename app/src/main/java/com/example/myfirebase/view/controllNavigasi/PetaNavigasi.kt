@@ -26,17 +26,9 @@ fun DataSiswaApp(navController: NavHostController = rememberNavController(), mod
 fun HostNavigasi(
     navController: NavHostController,
     modifier: Modifier = Modifier
-) {
-    /* Kembali ke Home dan buang halaman lain dari back stack,
-       supaya Home membuat ViewModel baru dan memuat ulang data */
-    val kembaliKeHome: () -> Unit = {
-        navController.navigate(DestinasiHome.route) {
-            popUpTo(DestinasiHome.route) { inclusive = true }
-        }
-    }
-
-    NavHost(navController = navController, startDestination = DestinasiHome.route,
-        modifier = Modifier) {
+){
+    NavHost(navController = navController, startDestination = DestinasiHome.route, modifier
+    = Modifier ){
         composable(DestinasiHome.route) {
             HomeScreen(navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
                 navigateToItemUpdate = {
